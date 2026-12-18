@@ -21,7 +21,10 @@ def main():
             title = input("Title: ")
             description = input("Description: ")
             due_date = input("Due date (YYYY-MM-DD): ")
-            add_task(title, description, due_date)
+            try:
+                add_task(title, description, due_date)
+            except ValueError as error:
+                print(error)
         elif choice == "2":
             view_pending_tasks()
             try:

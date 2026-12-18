@@ -9,12 +9,9 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not (
-        validate_task_title(title)
-        and validate_task_description(description)
-        and validate_due_date(due_date)
-    ):
-        return
+    validate_task_title(title)
+    validate_task_description(description)
+    validate_due_date(due_date)
 
     task = {
         "title": title.strip(),
@@ -42,7 +39,7 @@ def view_pending_tasks(tasks=tasks):
     pending = [(number, task) for number, task in enumerate(tasks, start=1)
                if not task["completed"]]
 
-    if not pending:
+    if len(pending) == 0:
         print("No pending tasks.")
         return
 
